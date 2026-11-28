@@ -238,3 +238,13 @@ on boot
     # DT2W
     chown system system /sys/class/dt2w/enabled
     chmod 0644 /sys/class/dt2w/enabled
+
+    # SchedTune (energy-aware scheduling) boost per Android cgroup. The groups
+    # are created by init.rc. A small boost for the foreground app keeps it
+    # off the lowest OPPs / on the capable cluster, everything else stays at 0.
+    write /dev/stune/top-app/schedtune.boost 10
+    write /dev/stune/top-app/schedtune.prefer_idle 1
+    write /dev/stune/foreground/schedtune.boost 0
+    write /dev/stune/foreground/schedtune.prefer_idle 0
+    write /dev/stune/background/schedtune.boost 0
+    write /dev/stune/rt/schedtune.boost 0
