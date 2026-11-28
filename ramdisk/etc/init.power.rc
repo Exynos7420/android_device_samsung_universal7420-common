@@ -254,3 +254,10 @@ on boot
     chmod 0664 /dev/stune/top-app/schedtune.boost
     chown system system /dev/stune/top-app/schedtune.prefer_idle
     chmod 0664 /dev/stune/top-app/schedtune.prefer_idle
+
+    # Keep all eight CPUs online. Samsung's dm-hotplug leaves only two big cores
+    # online, which starves the UI of big-core capacity with the HMP/schedutil
+    # setup (tested: much smoother with hotplug off).
+    write /sys/power/cpuhotplug/enabled 0
+    write /sys/devices/system/cpu/cpu6/online 1
+    write /sys/devices/system/cpu/cpu7/online 1
