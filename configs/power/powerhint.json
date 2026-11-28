@@ -4,10 +4,10 @@
             "Name": "TASchedtuneBoost",
             "Path": "/dev/stune/top-app/schedtune.boost",
             "Values": [
-                "10",
-                "0",
                 "30",
-                "60"
+                "0",
+                "60",
+                "80"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -389,13 +389,13 @@
         {
             "PowerHint": "INTERACTION",
             "Node": "TASchedtuneBoost",
-            "Value": "30",
+            "Value": "60",
             "Duration": 300
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "TASchedtuneBoost",
-            "Value": "60",
+            "Value": "80",
             "Duration": 5000
         },
         {
