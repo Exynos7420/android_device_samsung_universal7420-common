@@ -51,3 +51,6 @@ ro.soc.model=Exynos 7420
 
 # WiFi
 wifi.direct.interface=p2p-dev-wlan0
+
+# Undervolting (see init.power.rc); set to 0 to disable on the next boot
+persist.vendor.undervolt=1

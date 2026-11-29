@@ -266,3 +266,57 @@ on boot
     write /sys/power/cpuhotplug/enabled 0
     write /sys/devices/system/cpu/cpu6/online 1
     write /sys/devices/system/cpu/cpu7/online 1
+
+# Conservative undervolt, validated on this device with a self-checking CPU/GPU stress at every
+# step (and a combined soak). Applied after boot so that a bad value can never break early boot.
+# Disable with: setprop persist.vendor.undervolt 0 (takes effect on the next boot).
+# Not touched: GPU 772 MHz (the GPU does not run at that level here) and any step not listed.
+on property:sys.boot_completed=1 && property:persist.vendor.undervolt=1
+    # little cluster
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1500000 1000000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1400000 950000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1296000 900000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1200000 850000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1104000 812500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1000000 775000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "900000 737500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "800000 700000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "700000 656250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "600000 631250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "500000 606250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "400000 581250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "300000 575000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "200000 575000"
+    # big cluster
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2100000 1012500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2000000 975000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1896000 937500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1800000 900000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1704000 856250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1600000 825000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1500000 793750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1400000 768750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1300000 743750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1200000 725000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1100000 700000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1000000 662500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "900000 643750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "800000 625000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "700000 606250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "600000 600000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "500000 600000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "400000 600000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "300000 600000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "200000 600000"
+    # GPU
+    write /sys/devices/14ac0000.mali/volt_table "700 775000"
+    write /sys/devices/14ac0000.mali/volt_table "600 731250"
+    write /sys/devices/14ac0000.mali/volt_table "544 700000"
+    write /sys/devices/14ac0000.mali/volt_table "420 643750"
+    write /sys/devices/14ac0000.mali/volt_table "350 637500"
+    write /sys/devices/14ac0000.mali/volt_table "266 631250"
+
+# New 200 MHz CPU steps: let both clusters use them (the power HAL also defaults to 200 MHz)
+on property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 200000
+    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq 200000
