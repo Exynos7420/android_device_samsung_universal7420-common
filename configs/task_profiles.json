@@ -68,6 +68,13 @@
         {
           "Name": "JoinCgroup",
           "Params": {
+            "Controller": "schedtune",
+            "Path": "background"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
             "Controller": "cpu",
             "Path": "background"
           }
@@ -104,6 +111,13 @@
         {
           "Name": "JoinCgroup",
           "Params": {
+            "Controller": "schedtune",
+            "Path": ""
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
             "Controller": "cpu",
             "Path": "system"
           }
@@ -113,6 +127,13 @@
     {
       "Name": "ServicePerformance",
       "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "schedtune",
+            "Path": "background"
+          }
+        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -128,14 +149,21 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "cpu",
+            "Controller": "cpuset",
             "Path": "foreground"
           }
         },
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "cpuset",
+            "Controller": "schedtune",
+            "Path": "foreground"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpu",
             "Path": "foreground"
           }
         }
@@ -144,6 +172,13 @@
     {
       "Name": "MaxPerformance",
       "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "schedtune",
+            "Path": "top-app"
+          }
+        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -159,6 +194,13 @@
         {
           "Name": "JoinCgroup",
           "Params": {
+            "Controller": "schedtune",
+            "Path": "rt"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
             "Controller": "cpu",
             "Path": "rt"
           }
@@ -168,6 +210,13 @@
     {
       "Name": "CameraServicePerformance",
       "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "schedtune",
+            "Path": "camera-daemon"
+          }
+        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -183,6 +232,13 @@
         {
           "Name": "JoinCgroup",
           "Params": {
+            "Controller": "schedtune",
+            "Path": "nnapi-hal"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
             "Controller": "cpu",
             "Path": "nnapi-hal"
           }
@@ -195,7 +251,7 @@
         {
           "Name": "SetAttribute",
           "Params": {
-            "Name": "UClampLatencySensitive",
+            "Name": "STunePreferIdle",
             "Value": "1"
           }
         }
@@ -207,7 +263,7 @@
         {
           "Name": "SetAttribute",
           "Params": {
-            "Name": "UClampLatencySensitive",
+            "Name": "STunePreferIdle",
             "Value": "0"
           }
         }
@@ -574,102 +630,6 @@
       ]
     },
     {
-      "Name": "HighEnergySaving",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "background"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "NormalPerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": ""
-          }
-        }
-      ]
-    },
-    {
-      "Name": "ServicePerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "background"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "HighPerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "foreground"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "MaxPerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "top-app"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "RealtimePerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "rt"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "CameraServicePerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "camera-daemon"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "NNApiHALPerformance",
-      "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "nnapi-hal"
-          }
-        }
-      ]
-    },
-    {
       "Name": "Dex2oatPerformance",
       "Actions": [
         {
@@ -677,30 +637,6 @@
           "Params": {
             "Controller": "schedtune",
             "Path": "background"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "CpuPolicySpread",
-      "Actions": [
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "STunePreferIdle",
-            "Value": "1"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "CpuPolicyPack",
-      "Actions": [
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "STunePreferIdle",
-            "Value": "0"
           }
         }
       ]
