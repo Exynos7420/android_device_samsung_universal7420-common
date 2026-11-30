@@ -269,39 +269,42 @@ on boot
 
 # Undervolt: per-step minimum voltages found with a self-checking CPU/GPU stress (stress2) plus one 12.5 mV step of
 # margin, then confirmed by per-step runs and a hot 10-minute combined soak (random DVFS on both clusters, GPU load).
+# Both CPU clusters then got another +25 mV: at search+12.5 mV the phone hung (big) or miscomputed (little) within
+# minutes of real UI use (fast idle-to-busy load steps that pinned stress runs never produce); +25 mV ran a 30-minute
+# UI/screen-off loop clean. GPU 544/600/700 MHz carry +25 mV over the search for the hot CPU+GPU case.
 # Applied after boot so that a bad value can never break early boot. Disable with: setprop persist.vendor.undervolt 0
 # (takes effect on the next boot). Steps that would need the same voltage as the next higher step were removed from the
 # kernel frequency tables (little 200 MHz; big 200-500, 700 and 1400 MHz). GPU 772 MHz is untouched (never reached).
 on property:sys.boot_completed=1 && property:persist.vendor.undervolt=1
     # little cluster
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1500000 887500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1400000 850000"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1296000 812500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1200000 787500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1104000 762500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1000000 712500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "900000 687500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "800000 662500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "700000 643750"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "600000 631250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "500000 606250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "400000 581250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "300000 575000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1500000 912500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1400000 875000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1296000 837500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1200000 812500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1104000 787500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "1000000 737500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "900000 712500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "800000 687500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "700000 668750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "600000 656250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "500000 631250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "400000 606250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster0_volt_table "300000 600000"
     # big cluster
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2100000 912500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2000000 887500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1896000 875000"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1800000 837500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1704000 806250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1600000 775000"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1500000 743750"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1300000 706250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1200000 687500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1100000 662500"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1000000 650000"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "900000 631250"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "800000 625000"
-    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "600000 600000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2100000 937500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "2000000 912500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1896000 900000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1800000 862500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1704000 831250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1600000 800000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1500000 768750"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1300000 731250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1200000 712500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1100000 687500"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "1000000 675000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "900000 656250"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "800000 650000"
+    write /sys/devices/system/cpu/cpufreq/mp-cpufreq/cluster1_volt_table "600000 625000"
     # GPU
     write /sys/devices/14ac0000.mali/volt_table "700 725000"
     write /sys/devices/14ac0000.mali/volt_table "600 675000"
