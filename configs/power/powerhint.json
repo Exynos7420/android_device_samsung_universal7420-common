@@ -85,8 +85,6 @@
             "Name": "GPUMinFreq",
             "Path": "/sys/kernel/gpu/gpu_min_clock",
             "Values": [
-                "700",
-                "600",
                 "420",
                 "350",
                 "266"
@@ -405,18 +403,6 @@
             "Node": "TASchedtuneBoost",
             "Value": "0",
             "Duration": 0
-        },
-        {
-            "PowerHint": "INTERACTION",
-            "Node": "GPUMinFreq",
-            "Value": "600",
-            "Duration": 300
-        },
-        {
-            "PowerHint": "LAUNCH",
-            "Node": "GPUMinFreq",
-            "Value": "600",
-            "Duration": 5000
         }
     ]
 }
