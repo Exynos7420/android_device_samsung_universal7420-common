@@ -3,6 +3,7 @@
 persist.adb.nonblocking_ffs      u:object_r:exported_default_prop:s0 exact int
 
 # Audio
+audio_hal.period_size            u:object_r:vendor_audio_prop:s0 exact int
 persist.vendor.audio.            u:object_r:vendor_audio_prop:s0
 ro.vendor.audio_hal.             u:object_r:vendor_audio_prop:s0
 
@@ -13,6 +14,9 @@ persist.vendor.hifills.          u:object_r:vendor_camera_prop:s0
 persist.vendor.dualCam.          u:object_r:vendor_camera_prop:s0
 persist.vendor.camera.           u:object_r:vendor_camera_prop:s0
 vendor.hal.camera.               u:object_r:vendor_camera_prop:s0
+
+# Fingerprint (read by libbauthserver / libbauthtzcommon)
+ro.chipname                      u:object_r:vendor_fingerprint_prop:s0 exact string
 
 # HWC
 ro.vendor.winupdate              u:object_r:vendor_hwc_prop:s0
@@ -34,6 +38,9 @@ persist.vendor.nfc.log.index     u:object_r:vendor_nfc_prop:s0
 # OMX
 ro.vendor.cscsupported           u:object_r:vendor_omx_prop:s0
 ro.vendor.debug.omx.             u:object_r:vendor_omx_prop:s0
+
+# Power HAL (libperfmgr PropertyNodes and tunables)
+vendor.powerhal.                 u:object_r:vendor_power_prop:s0
 
 # Radio
 persist.ril.interfaceconf.       u:object_r:radio_prop:s0

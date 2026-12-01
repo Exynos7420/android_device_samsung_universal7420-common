@@ -4,3 +4,6 @@ allow surfaceflinger secmem_device:chr_file rw_file_perms;
 
 allow surfaceflinger sysfs_graphics:dir r_dir_perms;
 allow surfaceflinger sysfs_graphics:file rw_file_perms;
+
+# vendor.display.vds_allow_hwc (vendor_restricted_prop, readable by system)
+get_prop(surfaceflinger, vendor_hwc_prop)

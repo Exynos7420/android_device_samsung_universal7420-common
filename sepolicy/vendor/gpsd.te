@@ -16,3 +16,6 @@ allow gpsd gps_data_file:fifo_file create_file_perms;
 allow gpsd hal_system_suspend_service: service_manager find;
 
 dontaudit gpsd system_data_file:dir search;
+
+# gsm.network.type, ril.epdn.interface (A-GPS over cellular)
+get_prop(gpsd, radio_prop)

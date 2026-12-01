@@ -15,3 +15,9 @@ vendor_internal_prop(clatd_radio_prop)
 
 # Macloader
 vendor_internal_prop(modemloader_prop);
+
+# Fingerprint
+vendor_internal_prop(vendor_fingerprint_prop)
+
+# Power HAL
+vendor_internal_prop(vendor_power_prop)

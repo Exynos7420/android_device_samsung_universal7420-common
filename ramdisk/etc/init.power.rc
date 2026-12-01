@@ -240,7 +240,7 @@ on boot
 
     # DT2W
     chown system system /sys/class/dt2w/enabled
-    chmod 0644 /sys/class/dt2w/enabled
+    chmod 0664 /sys/class/dt2w/enabled
 
     # SchedTune (energy-aware scheduling) boost per Android cgroup. The groups
     # are created by init.rc. Measured on the device (quick settings animation,

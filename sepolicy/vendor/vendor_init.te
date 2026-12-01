@@ -58,3 +58,6 @@ set_prop(vendor_init, vendor_audio_prop)
 set_prop(vendor_init, vendor_hwc_prop)
 set_prop(vendor_init, tee_prop)
 set_prop(vendor_init, vendor_radio_prop)
+
+# vendor.powerhal.init and the reset triggers in the power HAL rc
+set_prop(vendor_init, vendor_power_prop)

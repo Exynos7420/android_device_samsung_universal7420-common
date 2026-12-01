@@ -5,3 +5,11 @@ allow macloader self:capability { dac_override dac_read_search };
 allow macloader self:capability { chown fowner fsetid };
 allow macloader system_data_file:file { getattr open setattr write };
 allow macloader system_data_root_file:file write;
+
+# The bcmdhd driver reads the module type from /data/misc/conn/.cid.info
+# (path compiled into the kernel), so macloader has to write a core
+# wifi_data_file. Same legacy exception vendor_init already uses.
+typeattribute macloader data_between_core_and_vendor_violators;
+allow macloader system_data_file:dir search;
+allow macloader wifi_data_file:dir rw_dir_perms;
+allow macloader wifi_data_file:file create_file_perms;

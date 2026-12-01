@@ -291,7 +291,6 @@ on boot
 
 on fs
     mount_all /vendor/etc/fstab.samsungexynos7420  --early
-    setprop ro.crypto.fuse_sdcard true
     
     # Start HW service manager early
     start hwservicemanager
