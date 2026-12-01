@@ -52,6 +52,10 @@ vendor/firmware/bcm4359B1_V0105.0106.hcd
 vendor/firmware/bcm4359B1_V0105.0106_wisol.hcd
 
 # Prebuilt libaudioroute.so to work around https://android.googlesource.com/platform/system/media/+/fbbc93cb34e36b2b28e2e440e9f5e0c4d1472b8d
+# ("audio_route: check no used before mixer reset"). Keep it: it pins the pre-2018
+# reset behaviour our audio HAL's mixer paths rely on, and it replaces the source
+# module at system/lib. audio.primary.universal7420 NEEDs libaudioroute.so and maps
+# this copy at runtime (no VNDK split, vendor lives in system/vendor).
 lib/libaudioroute.so|46fcafe8de5c4fe078ad9e9e613bc260fd137106
 
 # Camera
@@ -166,6 +170,8 @@ vendor/bin/hw/android.hardware.neuralnetworks@1.1-service-armnn
 vendor/etc/init/android.hardware.neuralnetworks@1.1-service-armnn.rc
 
 # Protobuf vendor variant - from N975FXXU6ZTK6
+# Needed by vendor/lib{,64}/libsec-ril{,-dsds}.so (DT_NEEDED). Radio-only: drop it
+# together with the RIL blobs (e.g. in a no-cellular build), not on its own.
 vendor/lib/libprotobuf-cpp-full-3.9.1.so|4290c27525874cb687d072dcfe20244e65685f2a
 vendor/lib64/libprotobuf-cpp-full-3.9.1.so|b9613d7b25ffd6ab31f7aa32a904aa6f5f4f9cdf
 
