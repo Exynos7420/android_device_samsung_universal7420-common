@@ -514,7 +514,21 @@
           "Name": "JoinCgroup",
           "Params": {
             "Controller": "cpuset",
-            "Path": "system-background"
+            "Path": "top-app"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "schedtune",
+            "Path": "top-app"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpu",
+            "Path": "top-app"
           }
         }
       ]
@@ -526,7 +540,21 @@
           "Name": "JoinCgroup",
           "Params": {
             "Controller": "cpuset",
-            "Path": "system-background"
+            "Path": "top-app"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "schedtune",
+            "Path": "top-app"
+          }
+        },
+        {
+          "Name": "JoinCgroup",
+          "Params": {
+            "Controller": "cpu",
+            "Path": "top-app"
           }
         }
       ]
