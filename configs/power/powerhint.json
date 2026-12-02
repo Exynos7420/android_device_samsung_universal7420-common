@@ -5,8 +5,8 @@
             "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
             "Values": [
                 "0.0",
+                "75.0",
                 "60.0",
-                "40.0",
                 "10.0"
             ],
             "DefaultIndex": 3,
@@ -390,7 +390,7 @@
         {
             "PowerHint": "INTERACTION",
             "Node": "TAUClampMin",
-            "Value": "40.0",
+            "Value": "75.0",
             "Duration": 300
         },
         {
