@@ -49,29 +49,12 @@
       "Name": "FreezerState",
       "Controller": "freezer",
       "File": "frozen/freezer.state"
-    },
-    {
-      "Name": "STuneBoost",
-      "Controller": "schedtune",
-      "File": "schedtune.boost"
-    },
-    {
-      "Name": "STunePreferIdle",
-      "Controller": "schedtune",
-      "File": "schedtune.prefer_idle"
     }
   ],
   "Profiles": [
     {
       "Name": "HighEnergySaving",
       "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "background"
-          }
-        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -111,13 +94,6 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": ""
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
             "Controller": "cpu",
             "Path": "system"
           }
@@ -127,13 +103,6 @@
     {
       "Name": "ServicePerformance",
       "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "background"
-          }
-        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -156,13 +125,6 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": "foreground"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
             "Controller": "cpu",
             "Path": "foreground"
           }
@@ -172,13 +134,6 @@
     {
       "Name": "MaxPerformance",
       "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "top-app"
-          }
-        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -194,13 +149,6 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": "rt"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
             "Controller": "cpu",
             "Path": "rt"
           }
@@ -210,13 +158,6 @@
     {
       "Name": "CameraServicePerformance",
       "Actions": [
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "camera-daemon"
-          }
-        },
         {
           "Name": "JoinCgroup",
           "Params": {
@@ -232,13 +173,6 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": "nnapi-hal"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
             "Controller": "cpu",
             "Path": "nnapi-hal"
           }
@@ -251,7 +185,7 @@
         {
           "Name": "SetAttribute",
           "Params": {
-            "Name": "STunePreferIdle",
+            "Name": "UClampLatencySensitive",
             "Value": "1"
           }
         }
@@ -263,7 +197,7 @@
         {
           "Name": "SetAttribute",
           "Params": {
-            "Name": "STunePreferIdle",
+            "Name": "UClampLatencySensitive",
             "Value": "0"
           }
         }
@@ -520,13 +454,6 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": "top-app"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
             "Controller": "cpu",
             "Path": "top-app"
           }
@@ -540,13 +467,6 @@
           "Name": "JoinCgroup",
           "Params": {
             "Controller": "cpuset",
-            "Path": "top-app"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
             "Path": "top-app"
           }
         },
@@ -663,8 +583,8 @@
         {
           "Name": "JoinCgroup",
           "Params": {
-            "Controller": "schedtune",
-            "Path": "background"
+            "Controller": "cpu",
+            "Path": "dex2oat"
           }
         }
       ]
@@ -767,7 +687,9 @@
     {
       "Name": "Dex2OatBootComplete",
       "Profiles": [
-        "SCHED_SP_BACKGROUND"
+        "Dex2oatPerformance",
+        "LowIoPriority",
+        "TimerSlackHigh"
       ]
     }
   ]
