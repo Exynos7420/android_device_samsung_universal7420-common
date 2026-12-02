@@ -1,15 +1,15 @@
 {
     "Nodes": [
         {
-            "Name": "TASchedtuneBoost",
-            "Path": "/dev/stune/top-app/schedtune.boost",
+            "Name": "TAUClampMin",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
             "Values": [
-                "30",
-                "0",
-                "60",
-                "80"
+                "0.0",
+                "60.0",
+                "40.0",
+                "10.0"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
@@ -389,8 +389,8 @@
         },
         {
             "PowerHint": "INTERACTION",
-            "Node": "TASchedtuneBoost",
-            "Value": "60",
+            "Node": "TAUClampMin",
+            "Value": "40.0",
             "Duration": 300
         },
         {
@@ -401,8 +401,8 @@
         },
         {
             "PowerHint": "LAUNCH",
-            "Node": "TASchedtuneBoost",
-            "Value": "80",
+            "Node": "TAUClampMin",
+            "Value": "60.0",
             "Duration": 5000
         },
         {
@@ -413,8 +413,8 @@
         },
         {
             "PowerHint": "LOW_POWER",
-            "Node": "TASchedtuneBoost",
-            "Value": "0",
+            "Node": "TAUClampMin",
+            "Value": "0.0",
             "Duration": 0
         }
     ]

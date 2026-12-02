@@ -113,7 +113,7 @@ on boot
     chmod 666 /dev/cpuset/restricted/cpus
     # cpusets for EAS: background and system-background stay on the little
     # cluster (cpus 0-3) but may use all four of its cores; foreground and top-app
-    # may use every cpu and the scheduler (boosts) decides where they run.
+    # may use every cpu and the scheduler (uclamp) decides where they run.
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/top-app/mems 0
     write /dev/cpuset/foreground/cpus 0-7
@@ -242,23 +242,42 @@ on boot
     chown system system /sys/class/dt2w/enabled
     chmod 0664 /sys/class/dt2w/enabled
 
-    # SchedTune (energy-aware scheduling) boost per Android cgroup. The groups
-    # are created by init.rc. Measured on the device (quick settings animation,
-    # SystemUI frame stats): with a foreground boost of 20 the UI threads run on
-    # the big cores and the 90th percentile frame time drops to ~32 ms with 1-3
-    # missed vsyncs, versus 38 ms / 26 for HMP. Everything else stays at 0.
-    write /dev/stune/top-app/schedtune.boost 30
-    write /dev/stune/top-app/schedtune.prefer_idle 1
-    write /dev/stune/foreground/schedtune.boost 20
-    write /dev/stune/foreground/schedtune.prefer_idle 0
-    write /dev/stune/background/schedtune.boost 0
-    write /dev/stune/rt/schedtune.boost 0
+    # Utilization clamping (uclamp) per Android cpu cgroup; replaces schedtune.
+    # The groups are created by init.rc. Values are percent of the biggest CPU
+    # (1024). uclamp.min is an absolute floor (max(util, min)), not schedtune's
+    # proportional boost. The A53 capacity is 385 (37.6 %): a uclamp.min below
+    # that only raises the frequency (schedutil asks 1.25 * floor), at or above
+    # ~38 the task no longer fits the A53s and goes to the A57s.
+    # - top-app 10 (102): A53 >= 500 MHz, A57 >= 600 MHz (min OPP) while a
+    #   top-app task is runnable; the power HAL raises it on touch/launch
+    #   (powerhint.json TAUClampMin) and resets it to 10.
+    # - top-app latency_sensitive 1: was schedtune.prefer_idle 1; wake-ups go
+    #   to an idle CPU where the clamped util fits, A57s first.
+    # - foreground 5 (51): a small frequency floor only; was schedtune boost
+    #   20 (which moved most foreground threads to the A57s).
+    # - background uclamp.max 25 (256): background runs on the A53s only
+    #   (cpuset 0-3); 256 caps its frequency request at ~1250 MHz (1296 MHz
+    #   OPP, not the 1400/1500 MHz top steps) and keeps a busy background from
+    #   marking the A53s overutilized. Lifted while a non-background task is
+    #   runnable on the same CPU (rq max aggregation). Values >= 38 would not
+    #   cap anything on the A53s.
+    # - dex2oat uclamp.max 60 (614): dex2oat may use the A57s, at most ~1600 MHz.
+    write /dev/cpuctl/top-app/cpu.uclamp.min 10
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5
+    write /dev/cpuctl/background/cpu.uclamp.max 25
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
 
-    # Let the power HAL (libperfmgr, user system) change the top-app boost
-    chown system system /dev/stune/top-app/schedtune.boost
-    chmod 0664 /dev/stune/top-app/schedtune.boost
-    chown system system /dev/stune/top-app/schedtune.prefer_idle
-    chmod 0664 /dev/stune/top-app/schedtune.prefer_idle
+    # RT tasks that did not set their own clamp get uclamp.min 128 (12.5 %)
+    # instead of the kernel default 1024, which runs the cluster at its max
+    # OPP on every RT wake-up (threaded IRQs, audio, SurfaceFlinger). 128:
+    # A53 >= 700 MHz, A57 at its min OPP; the group floor still applies on
+    # top (SurfaceFlinger is in top-app: 40 % on touch, 60 % on launch).
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 128
+
+    # Let the power HAL (libperfmgr) change the top-app floor
+    chown system system /dev/cpuctl/top-app/cpu.uclamp.min
+    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.min
 
     # Keep all eight CPUs online. Samsung's dm-hotplug leaves only two big cores
     # online, which starves the UI of big-core capacity with the HMP/schedutil
