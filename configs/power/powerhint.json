@@ -93,6 +93,16 @@
             "ResetOnInit": true
         },
         {
+            "Name": "GPUTouchHold",
+            "Path": "/sys/devices/14ac0000.mali/touch_boost_hold",
+            "Values": [
+                "544",
+                "0"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
             "Name": "PMQoSCpuDmaLatency",
             "Path": "/dev/cpu_dma_latency",
             "Values": [
@@ -395,7 +405,7 @@
         },
         {
             "PowerHint": "INTERACTION",
-            "Node": "GPUMinFreq",
+            "Node": "GPUTouchHold",
             "Duration": 300,
             "Value": "544"
         },
