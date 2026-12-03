@@ -342,3 +342,12 @@ on property:sys.boot_completed=1 && property:persist.vendor.undervolt=1
 on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 400000
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq 600000
+
+# Hold the schedutil I/O-wait boost for 100 ms on the little cluster only.
+# A task that alternates between CPU work and waiting on storage (buffered
+# write + fsync) never looks busy enough for schedutil to raise the clock;
+# with the hold a 512 MB write runs at 80 MB/s instead of 65. The big cluster
+# stays at 0 (mainline behaviour): holding it too gives 86 MB/s but raises its
+# clock for any task with frequent small I/O.
+on property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/iowait_boost_hold_us 100000
