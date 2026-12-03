@@ -28,8 +28,9 @@ ro.hwui.text_large_cache_height=2048
 
 # LMKD
 ro.lmk.log_stats=true
-ro.lmk.use_minfree_levels=true
-# PSI monitors wake lmkd (kernel eas-psi has /proc/pressure); kills still follow the minfree levels
+# PSI strategy: kills follow memory pressure, swap use and thrashing (kernel has /proc/pressure),
+# not the minfree levels, which ignore the 2 GiB zram and killed every cached app
+ro.lmk.use_minfree_levels=false
 ro.lmk.use_psi=true
 
 # Miracast (Wireless Display)
