@@ -32,6 +32,9 @@ ro.lmk.log_stats=true
 # not the minfree levels, which ignore the 2 GiB zram and killed every cached app
 ro.lmk.use_minfree_levels=false
 ro.lmk.use_psi=true
+ro.lmk.thrashing_limit=30
+ro.lmk.thrashing_limit_decay=50
+ro.lmk.swap_free_low_percentage=20
 
 # Miracast (Wireless Display)
 wlan.wfd.hdcp=disable
